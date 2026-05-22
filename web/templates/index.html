@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Manajemen Barang</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+    h1 { color: #333; margin-bottom: 24px; }
+    h2 { color: #555; margin: 28px 0 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+    .form-box { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 32px; max-width: 600px; }
+    .form-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; color: #777; }
+    .field input, .field select { border: 1px solid #ccc; border-radius: 4px; padding: 7px 10px; font-size: 0.9rem; outline: none; }
+    .field input:focus, .field select:focus { border-color: #4a90e2; }
+    .btn-add { background: #4a90e2; color: white; border: none; border-radius: 4px; padding: 8px 18px; font-size: 0.9rem; cursor: pointer; }
+    .btn-add:hover { background: #357abd; }
+    table { border-collapse: collapse; width: 100%; max-width: 700px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    thead tr { background: #4a90e2; color: white; }
+    th, td { text-align: left; padding: 10px 14px; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f0f6ff; }
+    .btn-del { background: none; border: 1px solid #e05; color: #e05; border-radius: 4px; padding: 3px 10px; font-size: 0.8rem; cursor: pointer; }
+    .btn-del:hover { background: #e05; color: white; }
+    .empty { color: #aaa; font-size: 0.9rem; padding: 10px 0; }
+  </style>
+</head>
+<body>
+<h1>Manajemen Barang</h1>
+
+<div class="form-box">
+  <h2>Tambah Barang</h2>
+  <form action="/tambah" method="POST">
+    <div class="form-row">
+      <div class="field">
+        <label>Nama Barang</label>
+        <input type="text" name="nama" placeholder="cth. Nike Air Max" required style="width:200px"/>
+      </div>
+      <div class="field">
+        <label>Harga (Rp)</label>
+        <input type="number" name="harga" placeholder="150000" required min="0" style="width:130px"/>
+      </div>
+      <div class="field">
+        <label>Kategori</label>
+        <select name="kategori">
+          <option value="sepatu">Sepatu</option>
+          <option value="sandal">Sandal</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-add">Tambah</button>
+    </div>
+  </form>
+</div>
+
+<h2>Sepatu</h2>
+{% if sepatu %}
+<table>
+  <thead><tr><th>ID</th><th>Nama Barang</th><th>Harga</th><th>Aksi</th></tr></thead>
+  <tbody>
+    {% for item in sepatu %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.nama }}</td>
+      <td>Rp {{ "{:,.0f}".format(item.harga) }}</td>
+      <td>
+        <form action="/hapus/{{ item.id }}" method="POST" style="display:inline">
+          <button type="submit" class="btn-del">Hapus</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Belum ada data sepatu.</p>
+{% endif %}
+
+<h2>Sandal</h2>
+{% if sandal %}
+<table>
+  <thead><tr><th>ID</th><th>Nama Barang</th><th>Harga</th><th>Aksi</th></tr></thead>
+  <tbody>
+    {% for item in sandal %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.nama }}</td>
+      <td>Rp {{ "{:,.0f}".format(item.harga) }}</td>
+      <td>
+        <form action="/hapus/{{ item.id }}" method="POST" style="display:inline">
+          <button type="submit" class="btn-del">Hapus</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Belum ada data sandal.</p>
+{% endif %}
+=======
+<html>
+<head>
+    <title>Manajemen Barang</title>
+    <style>
+        body { font-family: Arial; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #2E75B6; color: white; }
+        input { padding: 8px; margin: 4px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 16px; background: #2E75B6; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .hapus { background: #e74c3c; padding: 4px 10px; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        h1 { color: #2E75B6; }
+    </style>
+</head>
+<body>
+    <h1>Aplikasi Manajemen Barang</h1>
+    <h3>Tambah Barang</h3>
+    <form action="/tambah" method="post">
+        <input name="nama" placeholder="Nama barang" required>
+        <input name="harga" type="number" placeholder="Harga" required>
+        <button type="submit">Tambah</button>
+    </form>
+    <h3>Daftar Barang</h3>
+    <table>
+        <tr><th>ID</th><th>Nama</th><th>Harga</th><th>Aksi</th></tr>
+        {% for b in barang %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.nama }}</td>
+            <td>Rp{{ b.harga }}</td>
+            <td><a href="/hapus?id={{ b.id }}"><button class="hapus">Hapus</button></a></td>
+        </tr>
+        {% endfor %}
+    </table>
+>>>>>>> deddc8239acefdbae08b53ad99341ccfb4f71f44
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+<<<<<<< HEAD
+.env
+.DS_Store
+=======
+*.pyo
+.env
+backups/
+*.tar.gz
+>>>>>>> deddc8239acefdbae08b53ad99341ccfb4f71f44
